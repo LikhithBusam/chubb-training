@@ -1,0 +1,32 @@
+select * from employees;
+
+select EmployeeName,Salary from Employees;
+
+select * from Employees where Department='IT';
+
+select * from Employees where Department='IT' AND Salary > 60000;
+
+
+select * from Employees where Department='IT' AND City='Hyderabad';
+
+UPDATE Employees set Salary=70000 where EmployeeID=1;
+
+
+UPDATE Employees 
+set Salary=70000,
+    city='Hyderabad' 
+where EmployeeID=2;
+
+update Employees set Salary=salary *1.10 where Department = 'IT';
+
+
+DELETE FROM Employees WHERE EmployeeID=5;
+
+delete from Employees where city='Delhi';
+
+select * from Employees where Department='Finance';
+
+select * from Employees where Salary > 50000;
+
+
+select * from Employees where Department='IT' and City='Bangalore';
