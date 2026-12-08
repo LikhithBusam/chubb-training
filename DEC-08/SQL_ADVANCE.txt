@@ -1,0 +1,338 @@
+create database CompanyDB;
+
+use CompanyDB;
+
+create table Departments(
+DepartmentID INT PRIMARY KEY IDENTITY(1,1),
+DepartmentName VARCHAR(50) NOT NULL UNIQUE,
+Manager VARCHAR(100)
+
+);
+
+CREATE TABLE Employees (
+    EmployeeID INT PRIMARY KEY IDENTITY(1,1),
+    EmployeeName VARCHAR(100) NOT NULL,
+    Salary DECIMAL(10,2),
+    DepartmentID INT NOT NULL,
+    FOREIGN KEY (DepartmentID)
+        REFERENCES Departments(DepartmentID)
+);
+
+CREATE TABLE Skills (
+    SkillID INT PRIMARY KEY IDENTITY(1,1),
+    SkillName VARCHAR(100) NOT NULL UNIQUE
+);
+
+
+CREATE TABLE EmployeeSkills (
+    EmployeeID INT,
+    SkillID INT,
+    PRIMARY KEY (EmployeeID, SkillID),
+    FOREIGN KEY (EmployeeID)
+        REFERENCES Employees(EmployeeID),
+
+    FOREIGN KEY (SkillID)
+        REFERENCES Skills(SkillID)
+);
+
+
+INSERT INTO Departments (DepartmentName, Manager)
+VALUES
+('IT', 'Suresh'),
+('HR', 'Ramesh'),
+('Finance', 'Rajesh'),
+('Sales', 'Mahesh');
+
+INSERT INTO Employees
+(EmployeeName, Salary, DepartmentID)
+VALUES
+('Rahul', 65000, 1),
+('Priya', 45000, 2),
+('Arjun', 85000, 1),
+('Sneha', 55000, 3),
+('Neha', 75000, 1),
+('Vikram', 40000, 4),
+('Amit', 60000, 3),
+('Sara', 48000, 2);
+
+INSERT INTO Skills (SkillName)
+VALUES
+('C#'),
+('SQL'),
+('Java'),
+('Python'),
+('Excel'),
+('Accounting'),
+('Recruitment');
+
+INSERT INTO EmployeeSkills
+(EmployeeID, SkillID)
+VALUES
+(1, 1),
+(1, 2),
+(2, 5),
+(2, 7),
+(3, 3),
+(3, 2),
+(4, 5),
+(4, 6),
+(5, 4),
+(5, 2);
+
+
+select * from Employees;
+select * from EmployeeSkills;
+select * from Departments;
+select * from Skills;
+
+
+create database ShoppingDB;
+
+use ShoppingDB;
+
+CREATE TABLE Customers(
+CustomerID INT PRIMARY KEY IDENTITY(1,1),
+CustomerName VARCHAR(100) NOT NULL,
+Email VARCHAR(100) NOT NULL UNIQUE,
+City VARCHAR(50) NOT NULL
+
+);
+
+CREATE TABLE Orders(
+OrderID INT PRIMARY KEY IDENTITY(101,1),
+CustomerID INT NOT NULL,
+OrderDate DATE,
+Amount INT NOT NULL,
+FOREIGN KEY(CustomerID) REFERENCES Customers(CustomerID)
+);
+
+INSERT INTO Customers (CustomerName, Email, City)
+VALUES
+    ('Kiran', 'kiran@example.com', 'Hyderabad'),
+    ('Meera', 'meera@example.com', 'Mumbai'),
+    ('David', 'david@example.com', 'Bangalore'),
+    ('Farhan', 'farhan@example.com', 'Delhi'),
+    ('Kavya', 'kavya@example.com', 'Chennai');
+
+select * from Customers;
+
+INSERT INTO Orders (CustomerID, OrderDate, Amount)
+VALUES
+    (1, '2026-12-01', 15000),
+    (2, '2026-12-02', 8500),
+    (1, '2026-12-03', 22000),
+    (3, '2026-12-04', 4500),
+    (4, '2026-12-05', 12000),
+    (2, '2026-12-06', 7500);
+
+select * from Orders;
+
+UPDATE Customers
+SET City = 'Hyderabad'
+WHERE CustomerID = 2;
+
+SELECT * FROM Customers
+WHERE CustomerID = 2;
+
+
+
+create database JoinsDB;
+
+USE JoinsDB;
+
+CREATE TABLE Employees (
+    EmployeeID INT PRIMARY KEY,
+    EmployeeName VARCHAR(100),
+    DepartmentID INT,
+    Salary DECIMAL(10,2)
+);
+
+CREATE TABLE Departments (
+    DepartmentID INT PRIMARY KEY,
+    DepartmentName VARCHAR(100)
+);
+
+
+INSERT INTO Employees VALUES
+(1, 'Rahul', 101, 60000),
+(2, 'Priya', 102, 55000),
+(3, 'Arjun', 101, 75000),
+(4, 'Sneha', 103, 45000),
+(5, 'David', NULL, 50000),
+(6, 'Kiran', 999, 65000);
+
+INSERT INTO Departments VALUES
+(101, 'IT'),
+(102, 'HR'),
+(103, 'Finance'),
+(104, 'Marketing'), 
+(105, 'Sales');
+
+SELECT e.EmployeeName,d.DepartmentName
+from Employees e
+INNER JOIN Departments d
+ON e.DepartmentID = d.DEPARTMENTID;
+
+
+SELECT e.EmployeeName,d.DepartmentName
+from Employees e
+LEFT JOIN Departments d
+ON e.DepartmentID = d.DEPARTMENTID;
+
+
+
+SELECT e.EmployeeName,d.DepartmentName
+from Employees e
+RIGHT JOIN Departments d
+ON e.DepartmentID = d.DEPARTMENTID;
+
+
+SELECT e.EmployeeName,d.DepartmentName
+from Employees e
+FULL OUTER JOIN Departments d
+ON e.DepartmentID = d.DEPARTMENTID;
+
+
+go
+
+
+
+
+SELECT DB_NAME() AS CurrentDatabase;
+
+
+WITH HighSalaryEmployees AS
+(
+    SELECT EmployeeID, EmployeeName, Salary
+    FROM Employees
+    WHERE Salary > 60000
+)
+SELECT *
+FROM HighSalaryEmployees;
+
+
+
+WITH EmployeeDetails AS (
+    SELECT
+        e.EmployeeName,
+        e.Salary,
+        d.DepartmentName
+    FROM Employees e
+    INNER JOIN Departments d
+        ON e.DepartmentID = d.DepartmentID
+)
+SELECT *
+FROM EmployeeDetails
+WHERE DepartmentName = 'IT';
+
+
+use CompanyDB;
+
+create procedure GetAllEmployees
+as
+begin
+     select * from Employees;
+end;
+
+exec GetAllEmployees
+
+
+create procedure GetEmployeesByDepartment
+      @DepartmentID INT
+as
+begin
+     select * from Employees
+     WHERE DepartmentID=@DepartmentID;
+end;
+
+go
+
+exec GetEmployeesByDepartment 2;
+
+
+
+create procedure GetEmployeeSalary
+     @MinSalary Decimal(10,2)=5000,
+     @MaxSalary Decimal(10,2)
+as
+begin
+     select * from Employees
+     where Salary BETWEEN @MinSalary AND @MaxSalary;
+end;
+
+exec GetEmployeeSalary 45000,75000;
+
+
+create procedure GetEmployeeSalaryMin
+     @MinSalary Decimal(10,2)=5000
+as
+begin
+     select * from Employees
+     where Salary > @MinSalary;
+end;
+            
+exec GetEmployeeSalaryMin
+
+
+CREATE PROCEDURE FindEmployee
+    @EmployeeID INT
+AS
+BEGIN
+    IF EXISTS (
+        SELECT 1
+        FROM Employees
+        WHERE EmployeeID = @EmployeeID
+    )
+    BEGIN
+        SELECT *
+        FROM Employees
+        WHERE EmployeeID = @EmployeeID;
+    END
+    ELSE
+    BEGIN
+        PRINT 'Employee not found';
+    END
+END;
+GO
+
+EXEC FindEmployee 1;
+
+EXEC FindEmployee 999;
+
+
+CREATE DATABASE BankingDB;
+GO
+
+USE BankingDB;
+GO
+
+CREATE TABLE Accounts (
+    AccountID INT PRIMARY KEY,
+    AccountHolder VARCHAR(100),
+    Balance DECIMAL(12,2)
+);
+
+INSERT INTO Accounts VALUES
+(101, 'Rahul', 50000),
+(102, 'Priya', 30000),
+(103, 'Arjun', 75000);
+
+SELECT * FROM Accounts;
+
+begin transaction
+
+update Accounts
+set Balance = Balance -1000
+where AccountID=101;
+
+UPDATE Accounts
+set Balance =Balance+1000
+where AccountID=102;
+
+COMMIT TRANSACTION;
+
+SELECT * FROM Accounts;
+
+
+
+
