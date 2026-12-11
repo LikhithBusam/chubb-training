@@ -1,0 +1,38 @@
+
+<div class="card">
+
+  <h3>Child Component – Update Marks</h3>
+  <hr>
+
+  <div class="subject-row">
+    <span>Mathematics</span>
+    <div class="controls">
+      <button (click)="updateMark('mathematics', -1)">−</button>
+      <strong>{{ marks.mathematics }}</strong>
+      <button (click)="updateMark('mathematics', 1)">+</button>
+    </div>
+  </div>
+
+  <div class="subject-row">
+    <span>Science</span>
+    <div class="controls">
+      <button (click)="updateMark('science', -1)">−</button>
+      <strong>{{ marks.science }}</strong>
+      <button (click)="updateMark('science', 1)">+</button>
+    </div>
+  </div>
+
+  <div class="subject-row">
+    <span>English</span>
+    <div class="controls">
+      <button (click)="updateMark('english', -1)">−</button>
+      <strong>{{ marks.english }}</strong>
+      <button (click)="updateMark('english', 1)">+</button>
+    </div>
+  </div>
+
+  <button class="reset" (click)="resetMarks()">
+    Reset Marks
+  </button>
+
+</div>
