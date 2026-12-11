@@ -3,11 +3,11 @@
   "version": 1,
   "cli": {
     "packageManager": "npm",
-    "analytics": "cb3215eb-cd2e-4c9e-97a0-e9ae63542944"
+    "analytics": "d256ac6d-9cc0-455f-b1a4-382675b1ce3e"
   },
   "newProjectRoot": "projects",
   "projects": {
-    "angularapp": {
+    "project": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -65,10 +65,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "angularapp:build:production"
+              "buildTarget": "project:build:production"
             },
             "development": {
-              "buildTarget": "angularapp:build:development"
+              "buildTarget": "project:build:development"
             }
           },
           "defaultConfiguration": "development"

@@ -1,45 +1,29 @@
-import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { Component, input, output } from '@angular/core';
 
 @Component({
-  imports: [FormsModule],
   selector: 'app-employee',
-  styleUrl: './employee.css',
+  imports: [],
   templateUrl: './employee.html',
+  styleUrl: './employee.css'
 })
 export class Employee {
-  // employeeID=101;
-  // employeeName='John Doe';
-  // employeeSalary=50000;
-  // employeeDepartment='IT';
-  // employeeJoiningDate='2022-01-01';
-  // employeeEmail='john.doe@example.com';
-  // employeePhone='123-456-7890';
 
-  // isDisabled=true;
-  // website="https://www.example.com"
+  employeeName = input<string>('');
+  salary = input<number>(0);
+  department = input<string>('');
 
-  // employeeName : string='likhith';
+  salaryChanged = output<number>();
 
-  // salary=1000;
-  // increaseSalary() {
-  //   this.salary += 100;
-  // }
-  // decreaseSalary() {
-  //   this.salary -= 500;
-  // }
-  // resetSalary() {
-  //   this.salary = 1000;
-  // }
-  //two way binding
-employeeId=101;
-employeeName='likhith';
-employeeSalary=50000; 
-employeeDepartment='IT';
-employeeJoiningDate='2022-01-01';
-employeeEmail='likhith@example.com';
-employeePhone='123-456-7890';
+  increaseSalary() {
+    let newSalary = this.salary() + 5000;
 
+    this.salaryChanged.emit(newSalary);
+  }
 
+  decreaseSalary() {
+    let newSalary = this.salary() - 5000;
+
+    this.salaryChanged.emit(newSalary);
+  }
 
 }

@@ -1,15 +1,43 @@
-<h2>Child Component</h2>
+<h2>Employee Details</h2>
+<!-- <p>ID: {{employeeID}}</p>
+<p>Name: {{employeeName}}</p>
+<p>Salary: {{employeeSalary}}</p>
+<p>Department: {{employeeDepartment}}</p>
+<p>Joining Date: {{employeeJoiningDate}}</p>
+<p>Email: {{employeeEmail}}</p>
+<p>Phone: {{employeePhone}}</p>
+<p>Website: <a href="{{website}}" target="_blank">{{website}}</a></p>
+//property binding
+<button [disabled]="isDisabled">Click Me</button> -->
 
-<p>Employee Name: {{ employeeName() }}</p>
 
-<p>Department: {{ department() }}</p>
+ <!-- <input type="text" [(ngModel)]="employeeName"/>
+ {{employeeName}}
+//event binding
+ <button (click)="increaseSalary()">Increase Salary</button>
+ <button (click)="decreaseSalary()">Decrease Salary</button>
+ <button (click)="resetSalary()">Reset Salary</button>
+ <p>Salary: {{salary}}</p> -->
 
-<p>Salary: {{ salary() }}</p>
 
-<button (click)="increaseSalary()">
-    Increase Salary
-</button>
-
-<button (click)="decreaseSalary()">
-    Decrease Salary
-</button>
+ <input type="text" [(ngModel)]="employeeName"/>
+ <br><br>
+ <input type="text" [(ngModel)]="employeeSalary"/>
+ <br><br>
+ <input type="text" [(ngModel)]="employeeDepartment"/>
+ <br><br>
+ <input type="text" [(ngModel)]="employeeJoiningDate"/>
+ <br><br>
+ <input type="text" [(ngModel)]="employeeEmail"/>
+ <br><br>
+ <input type="text" [(ngModel)]="employeePhone"/>
+ <br><br>
+ <input type="text" [(ngModel)]="employeeId"/>
+ <br><br>
+ <p>ID: {{employeeId}}</p>
+ <p>Name: {{employeeName}}</p>
+ <p>Salary: {{employeeSalary}}</p>
+ <p>Department: {{employeeDepartment}}</p>
+ <p>Joining Date: {{employeeJoiningDate}}</p>
+ <p>Email: {{employeeEmail}}</p>
+ <p>Phone: {{employeePhone}}</p>

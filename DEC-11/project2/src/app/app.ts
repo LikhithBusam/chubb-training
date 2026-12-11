@@ -3,11 +3,17 @@ import { RouterOutlet } from '@angular/router';
 import { Employee } from './employee/employee';
 
 @Component({
-  imports: [Employee],
+  imports: [RouterOutlet, Employee],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('angularapp');
+    name = 'Rahul Sharma';
+    salary = 85000;
+    department = 'IT';
+
+    updateSalary(newSalary: number) {
+      this.salary = newSalary;
+    }
 }
