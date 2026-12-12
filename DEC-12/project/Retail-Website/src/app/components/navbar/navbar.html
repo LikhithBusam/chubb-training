@@ -1,0 +1,37 @@
+
+<header class="navbar">
+
+  <div class="logo">
+    Retail Store
+  </div>
+
+  <nav class="nav-links">
+
+    <a routerLink="/home" routerLinkActive="active">
+      Home
+    </a>
+
+    <a routerLink="/products" routerLinkActive="active">
+      Products
+    </a>
+
+    <a routerLink="/about" routerLinkActive="active">
+      About Us
+    </a>
+
+    <a routerLink="/contact" routerLinkActive="active">
+      Contact Us
+    </a>
+
+    <a routerLink="/cart" routerLinkActive="active" class="cart-link">
+      Cart 🛒
+
+      <span class="cart-count">
+        {{ cartService.cartCount() }}
+      </span>
+
+    </a>
+
+  </nav>
+
+</header>

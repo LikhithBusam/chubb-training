@@ -1,0 +1,192 @@
+
+<!-- Hero Section -->
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <p class="welcome-text">WELCOME TO RETAIL STORE</p>
+
+    <h1>
+      Everything You Need,
+      <span>All in One Place!</span>
+    </h1>
+
+    <p class="hero-description">
+      Discover amazing products, explore new collections
+      and enjoy shopping at great prices.
+    </p>
+
+    <button routerLink="/products" class="shop-button">
+      Shop Now →
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- Categories Section -->
+
+<section class="categories-section">
+
+  <h2>Shop by Categories</h2>
+
+  <p class="section-description">
+    Explore our popular product categories.
+  </p>
+
+  @if (loading()) {
+
+    <p>Loading categories...</p>
+
+  }
+
+  @else if (categories().length > 0) {
+
+    <div class="category-grid">
+
+      @for (category of categories(); track category) {
+
+        <div
+          class="category-card"
+          routerLink="/products"
+        >
+
+          <div class="category-icon">
+            🛍️
+          </div>
+
+          <h3>{{ category | titlecase }}</h3>
+
+          <p>Explore Products →</p>
+
+        </div>
+
+      }
+
+    </div>
+
+  }
+
+</section>
+
+
+<!-- Featured Products Section -->
+
+<section class="featured-section">
+
+  <div class="section-heading">
+
+    <div>
+      <h2>Featured Products</h2>
+
+      <p class="section-description">
+        Discover some of our popular products.
+      </p>
+    </div>
+
+    <a routerLink="/products" class="view-all">
+      View All Products →
+    </a>
+
+  </div>
+
+
+  @if (loading()) {
+
+    <p>Loading featured products...</p>
+
+  }
+
+  @else if (errorMessage()) {
+
+    <p>{{ errorMessage() }}</p>
+
+    <button (click)="getProducts()">
+      Retry
+    </button>
+
+  }
+
+  @else if (featuredProducts().length > 0) {
+
+    <div class="featured-grid">
+
+      @for (product of featuredProducts(); track product.id) {
+
+        <div
+          class="featured-card"
+          [routerLink]="['/products', product.id]"
+        >
+
+          <img
+            [src]="product.thumbnail"
+            [alt]="product.title"
+          >
+
+          <div class="featured-info">
+
+            <h3>{{ product.title }}</h3>
+
+            <p class="featured-category">
+              {{ product.category }}
+            </p>
+
+            <div class="price-rating">
+
+              <h3>${{ product.price }}</h3>
+
+              <p>⭐ {{ product.rating }}</p>
+
+            </div>
+
+            <button class="view-details">
+              View Details
+            </button>
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+  }
+
+  @else {
+
+    <p>No featured products available.</p>
+
+  }
+
+</section>
+
+
+<!-- Shopping Banner -->
+
+<section class="shopping-banner">
+
+  <h2>Ready to Start Shopping?</h2>
+
+  <p>Find your favourite products at our Retail Store.</p>
+
+  <button routerLink="/products">
+    Explore All Products
+  </button>
+
+</section>
+
+
+<!-- Footer -->
+
+<footer class="home-footer">
+
+  <h2>Retail Store</h2>
+
+  <p>Your one-stop destination for online shopping.</p>
+
+  <p>© 2026 Retail Store. All Rights Reserved.</p>
+
+</footer>

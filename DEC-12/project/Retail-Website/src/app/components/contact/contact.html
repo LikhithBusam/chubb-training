@@ -1,0 +1,205 @@
+
+<div class="contact-container">
+
+  <div class="contact-header">
+
+    <h1>Contact Us</h1>
+
+    <p>
+      Have a question or need help?
+      Please fill out the form below.
+    </p>
+
+  </div>
+
+  @if (submitted) {
+
+    <div class="success-message">
+
+      Your message has been submitted successfully!
+
+    </div>
+
+  }
+
+  <form #contactForm="ngForm"
+        (ngSubmit)="onSubmit(contactForm)">
+
+    <!-- Name -->
+    <div class="form-group">
+
+      <label>Name</label>
+
+      <input
+        type="text"
+        name="name"
+        placeholder="Enter your name"
+        ngModel
+        required
+        minlength="3"
+        #name="ngModel"
+      >
+
+      @if (name.invalid && name.touched) {
+
+        <small class="error">
+
+          @if (name.errors?.['required']) {
+            Name is required.
+          }
+
+          @else if (name.errors?.['minlength']) {
+            Name must contain at least 3 characters.
+          }
+
+        </small>
+
+      }
+
+    </div>
+
+    <!-- Email -->
+    <div class="form-group">
+
+      <label>Email</label>
+
+      <input
+        type="email"
+        name="email"
+        placeholder="Enter your email"
+        ngModel
+        required
+        email
+        #email="ngModel"
+      >
+
+      @if (email.invalid && email.touched) {
+
+        <small class="error">
+
+          @if (email.errors?.['required']) {
+            Email is required.
+          }
+
+          @else if (email.errors?.['email']) {
+            Enter a valid email address.
+          }
+
+        </small>
+
+      }
+
+    </div>
+
+    <!-- Phone -->
+    <div class="form-group">
+
+      <label>Phone Number</label>
+
+      <input
+        type="tel"
+        name="phone"
+        placeholder="Enter 10 digit phone number"
+        ngModel
+        required
+        pattern="[0-9]{10}"
+        maxlength="10"
+        #phone="ngModel"
+      >
+
+      @if (phone.invalid && phone.touched) {
+
+        <small class="error">
+
+          @if (phone.errors?.['required']) {
+            Phone number is required.
+          }
+
+          @else if (phone.errors?.['pattern']) {
+            Enter a valid 10 digit phone number.
+          }
+
+        </small>
+
+      }
+
+    </div>
+
+    <!-- Subject -->
+    <div class="form-group">
+
+      <label>Subject</label>
+
+      <select
+        name="subject"
+        ngModel
+        required
+        #subject="ngModel"
+      >
+
+        <option value="" disabled>Select a subject</option>
+
+        <option value="Product Enquiry">Product Enquiry</option>
+
+        <option value="Order Support">Order Support</option>
+
+        <option value="Payment Issue">Payment Issue</option>
+
+        <option value="Other">Other</option>
+
+      </select>
+
+      @if (subject.invalid && subject.touched) {
+
+        <small class="error">
+          Please select a subject.
+        </small>
+
+      }
+
+    </div>
+
+    <!-- Message -->
+    <div class="form-group">
+
+      <label>Message</label>
+
+      <textarea
+        name="message"
+        placeholder="Write your message..."
+        ngModel
+        required
+        minlength="10"
+        rows="5"
+        #message="ngModel"
+      ></textarea>
+
+      @if (message.invalid && message.touched) {
+
+        <small class="error">
+
+          @if (message.errors?.['required']) {
+            Message is required.
+          }
+
+          @else if (message.errors?.['minlength']) {
+            Message must contain at least 10 characters.
+          }
+
+        </small>
+
+      }
+
+    </div>
+
+    <!-- Submit -->
+    <button
+      type="submit"
+      [disabled]="contactForm.invalid"
+    >
+      Submit
+    </button>
+
+  </form>
+
+</div>

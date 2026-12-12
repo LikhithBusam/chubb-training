@@ -1,0 +1,119 @@
+
+<div class="product-container">
+
+  <h2>Explore Our Products</h2>
+
+  <!-- Search and Category Filter -->
+  <div class="filter-section">
+
+    <input
+      type="text"
+      placeholder="Search products by name..."
+      (input)="onSearch($event)"
+    >
+
+    <select (change)="onCategoryChange($event)">
+
+      <option value="all">All Categories</option>
+
+      @for (category of categories(); track category) {
+
+        <option [value]="category">
+          {{ category }}
+        </option>
+
+      }
+
+    </select>
+
+    <button class="clear-button" (click)="clearFilters()">
+      Clear Filters
+    </button>
+
+  </div>
+
+  <!-- Loading -->
+  @if (loading()) {
+
+    <p>Loading products...</p>
+
+  }
+
+  <!-- Error -->
+  @else if (errorMessage()) {
+
+    <p>{{ errorMessage() }}</p>
+
+    <button (click)="getProducts()">Retry</button>
+
+  }
+
+  <!-- Product Listing -->
+  @else {
+
+    <p class="product-count">
+      Showing {{ filteredProducts().length }} of
+      {{ products().length }} products
+    </p>
+
+    @if (filteredProducts().length > 0) {
+
+      <div class="product-grid">
+
+        @for (product of filteredProducts(); track product.id) {
+
+          <div
+            class="product-card"
+            [routerLink]="['/products', product.id]"
+          >
+
+            <img
+              [src]="product.thumbnail"
+              [alt]="product.title"
+            >
+
+            <h3>{{ product.title }}</h3>
+
+            <p class="category">
+              {{ product.category }}
+            </p>
+
+            <h3 class="price">
+              ${{ product.price }}
+            </h3>
+
+            <p class="rating">
+              ⭐ {{ product.rating }}
+            </p>
+
+            <button class="details-button">
+              View Details
+            </button>
+
+          </div>
+
+        }
+
+      </div>
+
+    }
+
+    @else {
+
+      <div class="no-products">
+
+        <h3>No Products Found!</h3>
+
+        <p>Try another product name or category.</p>
+
+        <button (click)="clearFilters()">
+          Clear Filters
+        </button>
+
+      </div>
+
+    }
+
+  }
+
+</div>

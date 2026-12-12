@@ -1,0 +1,102 @@
+
+<!-- Back Button -->
+
+<button class="back-button" (click)="goBack()">
+  ← Back to Products
+</button>
+
+@if (loading()) {
+
+  <p>Loading product details...</p>
+
+}
+@else if (errorMessage()) {
+
+  <p>{{ errorMessage() }}</p>
+
+}
+@else if (product(); as p) {
+
+  <div class="details-container">
+
+    <!-- Product Images -->
+
+    <div class="image-section">
+
+      <img
+        [src]="p.thumbnail"
+        [alt]="p.title"
+        class="main-image"
+      >
+
+      <div class="other-images">
+
+        @for (image of p.images; track image) {
+
+          <img
+            [src]="image"
+            [alt]="p.title"
+          >
+
+        }
+
+      </div>
+
+    </div>
+
+    <!-- Product Information -->
+
+    <div class="info-section">
+
+      <h1>{{ p.title }}</h1>
+
+      <p>{{ p.description }}</p>
+
+      <p>
+        <strong>Category:</strong> {{ p.category }}
+      </p>
+
+      <p>
+        <strong>Brand:</strong> {{ p.brand || 'Not available' }}
+      </p>
+
+      <h2>${{ p.price }}</h2>
+
+      <p>
+        Discount: {{ p.discountPercentage }}%
+      </p>
+
+      <p>⭐ {{ p.rating }} / 5</p>
+
+      <p>Stock: {{ p.stock }}</p>
+
+      <p>SKU: {{ p.sku || 'Not available' }}</p>
+
+      <p>Warranty: {{ p.warrantyInformation || 'Not available' }}</p>
+
+      <p>Shipping: {{ p.shippingInformation || 'Not available' }}</p>
+
+      <p>Return Policy: {{ p.returnPolicy || 'Not available' }}</p>
+
+      <p>Availability: {{ p.availabilityStatus || 'Not available' }}</p>
+
+      <button
+        class="cart-button"
+        (click)="addToCart()"
+      >
+        Add to Cart
+      </button>
+
+      @if (cartMessage()) {
+
+        <p class="cart-success">
+          {{ cartMessage() }}
+        </p>
+
+      }
+
+    </div>
+
+  </div>
+
+}
