@@ -1,12 +1,14 @@
 
 import { Component, OnInit, signal, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+
 import { ProductService } from '../../services/product';
 import { Product } from '../../models/product';
 
 @Component({
   selector: 'app-products',
-  imports: [RouterLink],
+  imports: [RouterLink, FormsModule],
   templateUrl: './products.html',
   styleUrl: './products.css'
 })
@@ -22,12 +24,12 @@ export class Products implements OnInit {
   errorMessage = signal('');
 
   // Search input value
-  searchTerm = signal('');
+  searchTerm = '';
 
   // Selected category
-  selectedCategory = signal('all');
+  selectedCategory = 'all';
 
-  // Get unique categories from products
+  // Get unique categories
   categories = computed(() => {
 
     return [...new Set(
@@ -36,12 +38,12 @@ export class Products implements OnInit {
 
   });
 
-  // Filter products based on search and category
+  // Filter products
   filteredProducts = computed(() => {
 
-    const search = this.searchTerm().toLowerCase().trim();
+    const search = this.searchTerm.toLowerCase().trim();
 
-    const category = this.selectedCategory();
+    const category = this.selectedCategory;
 
     return this.products().filter(product => {
 
@@ -61,12 +63,10 @@ export class Products implements OnInit {
   constructor(private productService: ProductService) {}
 
   ngOnInit(): void {
-
     this.getProducts();
-
   }
 
-  // Fetch products from API
+  // Fetch products
   getProducts(): void {
 
     this.loading.set(true);
@@ -74,53 +74,26 @@ export class Products implements OnInit {
     this.productService.getProducts().subscribe({
 
       next: (data) => {
-
         this.products.set(data.products);
-
         this.loading.set(false);
-
-        console.log('Total Products:', this.products().length);
-
       },
 
       error: (error) => {
-
         console.error('API Error:', error);
-
         this.errorMessage.set('Unable to load products.');
-
         this.loading.set(false);
-
       }
 
     });
 
   }
 
-  // Search products
-  onSearch(event: Event): void {
-
-    const value = (event.target as HTMLInputElement).value;
-
-    this.searchTerm.set(value);
-
-  }
-
-  // Filter by category
-  onCategoryChange(event: Event): void {
-
-    const value = (event.target as HTMLSelectElement).value;
-
-    this.selectedCategory.set(value);
-
-  }
-
-  // Clear search and category
+  // Clear filters
   clearFilters(): void {
 
-    this.searchTerm.set('');
+    this.searchTerm = '';
 
-    this.selectedCategory.set('all');
+    this.selectedCategory = 'all';
 
   }
 

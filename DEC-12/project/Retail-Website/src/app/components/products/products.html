@@ -1,119 +1,33 @@
 
-<div class="product-container">
+<!-- Search Input -->
+<input
+  type="text"
+  placeholder="Search products..."
+  [(ngModel)]="searchTerm"
+/>
 
-  <h2>Explore Our Products</h2>
+<!-- Category Dropdown -->
+<select [(ngModel)]="selectedCategory">
 
-  <!-- Search and Category Filter -->
-  <div class="filter-section">
+  <option value="all">All Categories</option>
 
-    <input
-      type="text"
-      placeholder="Search products by name..."
-      (input)="onSearch($event)"
-    >
+  @for (category of categories(); track category) {
+    <option [value]="category">
+      {{ category }}
+    </option>
+  }
 
-    <select (change)="onCategoryChange($event)">
+</select>
 
-      <option value="all">All Categories</option>
+<!-- Clear Filters -->
+<button (click)="clearFilters()">
+  Clear Filters
+</button>
 
-      @for (category of categories(); track category) {
-
-        <option [value]="category">
-          {{ category }}
-        </option>
-
-      }
-
-    </select>
-
-    <button class="clear-button" (click)="clearFilters()">
-      Clear Filters
-    </button>
-
+<!-- Display Products -->
+@for (product of filteredProducts(); track product.id) {
+  <div>
+    <h3>{{ product.title }}</h3>
+    <p>{{ product.price }}</p>
   </div>
-
-  <!-- Loading -->
-  @if (loading()) {
-
-    <p>Loading products...</p>
-
-  }
-
-  <!-- Error -->
-  @else if (errorMessage()) {
-
-    <p>{{ errorMessage() }}</p>
-
-    <button (click)="getProducts()">Retry</button>
-
-  }
-
-  <!-- Product Listing -->
-  @else {
-
-    <p class="product-count">
-      Showing {{ filteredProducts().length }} of
-      {{ products().length }} products
-    </p>
-
-    @if (filteredProducts().length > 0) {
-
-      <div class="product-grid">
-
-        @for (product of filteredProducts(); track product.id) {
-
-          <div
-            class="product-card"
-            [routerLink]="['/products', product.id]"
-          >
-
-            <img
-              [src]="product.thumbnail"
-              [alt]="product.title"
-            >
-
-            <h3>{{ product.title }}</h3>
-
-            <p class="category">
-              {{ product.category }}
-            </p>
-
-            <h3 class="price">
-              ${{ product.price }}
-            </h3>
-
-            <p class="rating">
-              ⭐ {{ product.rating }}
-            </p>
-
-            <button class="details-button">
-              View Details
-            </button>
-
-          </div>
-
-        }
-
-      </div>
-
-    }
-
-    @else {
-
-      <div class="no-products">
-
-        <h3>No Products Found!</h3>
-
-        <p>Try another product name or category.</p>
-
-        <button (click)="clearFilters()">
-          Clear Filters
-        </button>
-
-      </div>
-
-    }
-
-  }
-
-</div>
+}

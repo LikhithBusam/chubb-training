@@ -1,0 +1,161 @@
+<p>control-flow works!</p>
+
+    <table border="1">
+        <tbody>
+        <tr>
+            <th>Name</th>
+            <th>Marks</th>
+            <th>Grade</th>
+        </tr>
+        @for(student of students; track student.name){
+        <tr>
+            <td>{{ student.name }}</td>
+            <td>{{ student.marks }}</td>
+         <td>
+        @if (student.marks >= 90) {
+          A+
+        }
+        @else if (student.marks >= 75) {
+          A
+        }
+        @else if (student.marks >= 60) {
+          B
+        }
+        @else if (student.marks >= 35) {
+          C
+        }
+        @else {
+          Fail
+        }
+      </td>
+        </tr>
+        }
+        </tbody>
+    </table>
+
+
+
+<h2>Product Stock Status</h2>
+
+<table border="1">
+  <tbody>
+  <tr>
+    <th>ID</th>
+    <th>Product Name</th>
+    <th>Stock</th>
+    <th>Status</th>
+    <th>Action</th>
+  </tr>
+
+  @for (product of products; track product.id) {
+    <tr>
+      <td>{{ product.id }}</td>
+      <td>{{ product.name }}</td>
+      <td>{{ product.stock }}</td>
+
+      <td>
+        @if (product.stock > 5) {
+          <span style="color: green;">In Stock</span>
+        }
+        @else if (product.stock >= 1) {
+          <span style="color: orange;">Low Stock</span>
+        }
+        @else {
+          <span style="color: red;">Out of Stock</span>
+        }
+      </td>
+
+      <td>
+        <button [disabled]="product.stock === 0">
+          Purchase
+        </button>
+      </td>
+    </tr>
+  }
+  </tbody>
+</table>
+
+
+
+<hr>
+
+<h2>Day Selector</h2>
+
+@for (d of days; track d) {
+  <button (click)="day.set(d)">
+    {{ d }}
+  </button>
+}
+
+<h3>Selected Day: {{ day() }}</h3>
+
+@switch (day()) {
+  @case (1) {
+    <p>Monday</p>
+  }
+  @case (2) {
+    <p>Tuesday</p>
+  }
+  @case (3) {
+    <p>Wednesday</p>
+  }
+  @case (4) {
+    <p>Thursday</p>
+  }
+  @case (5) {
+    <p>Friday</p>
+  }
+  @case (6) {
+    <p>Saturday</p>
+  }
+  @case (7) {
+    <p>Sunday</p>
+  }
+  @default {
+    <p>Invalid Day</p>
+  }
+}
+
+
+<hr>
+
+<h2>City Management</h2>
+
+<button (click)="toggleCities()">
+  {{ showCities ? 'Hide Cities' : 'Show Cities' }}
+</button>
+
+<button (click)="clearAll()" [disabled]="cities.length === 0">
+  Clear All
+</button>
+
+@if (showCities) {
+
+  <table border="1">
+    <tbody>
+    <tr>
+      <th>S.No</th>
+      <th>City Name</th>
+      <th>Action</th>
+    </tr>
+
+    @for (city of cities; track city; let i = $index) {
+      <tr>
+        <td>{{ i + 1 }}</td>
+        <td>{{ city }}</td>
+        <td>
+          <button (click)="deleteCity(i)">
+            Delete
+          </button>
+        </td>
+      </tr>
+    }
+    @empty {
+      <tr>
+        <td colspan="3">No cities available</td>
+      </tr>
+    }
+    </tbody>
+  </table>
+
+}

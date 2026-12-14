@@ -1,0 +1,66 @@
+<h2>customer address management</h2>
+
+<form [formGroup]="customerForm"
+      (ngSubmit)="submitForm()">
+
+    <label>Customer Name:</label>
+    <input type="text" formControlName="name">
+     @if (customerForm.controls.name.invalid &&
+         customerForm.controls.name.touched) {
+
+        <p style="color: red;">
+            Enter at least 3 characters.
+        </p>
+        
+    }
+    <label>Mobile Number:</label>
+    <input type="tel" formControlName="mobile" required pattern="[0-9]{10}">  
+
+    <div formArrayName="address"></div>
+
+    <h3>Customer Address</h3>
+
+    <div formArrayName="address">
+
+        @for (address of address.controls; track address) {
+
+            <div>
+
+                <label>Address {{ $index + 1 }}:</label>
+
+                <input type="text"
+                       [formControlName]="$index">
+
+                <button type="button"
+                        (click)="removeAddress($index)">
+                    Remove
+                </button>
+            </div>
+
+            <br>
+
+        } @empty {
+            <p>No addresses added.</p>
+        }
+        
+    </div>
+
+    <button type="button" (click)="addAddress()" [disabled]="address.length >= max_address">
+        Add Address
+    </button>
+
+    <br><br>
+
+    <button type="submit"
+            [disabled]="customerForm.invalid">
+        Submit
+    </button>
+    <h4>Total Addresses: {{ address.length }} / 5</h4>
+
+</form>
+
+<hr>
+
+<h3>Live Form Data</h3>
+
+<pre>{{ customerForm.value | json }}</pre>
