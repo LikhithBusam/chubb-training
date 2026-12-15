@@ -1,0 +1,13 @@
+import { Component, signal } from '@angular/core';
+import { ShopingCart } from './shoping-cart/shoping-cart';
+
+
+@Component({
+  imports: [ShopingCart],
+  selector: 'app-root',
+  styleUrl: './app.css',
+  templateUrl: './app.html',
+})
+export class App {
+  protected readonly title = signal('rxjs');
+}

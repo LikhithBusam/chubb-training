@@ -1,0 +1,29 @@
+
+<div class="timer-container">
+
+  <h2>Countdown Timer</h2>
+
+  <h1>{{ time() }}</h1>
+
+  <p>
+    @if (counter() === 0) {
+      Time's Up!
+    }
+    @else {
+      Ready to start
+    }
+  </p>
+
+  <button (click)="startCounter()">
+    Start Timer
+  </button>
+
+  <button (click)="stopCounter()">
+    Stop Timer
+  </button>
+
+  <button (click)="resetCounter()">
+    Reset Timer
+  </button>
+
+</div>

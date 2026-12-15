@@ -1,0 +1,41 @@
+<main class="cart">
+  <h1><span aria-hidden="true">&#128722;</span> Shopping Cart</h1>
+
+  <section class="cart-summary" aria-label="Cart count">
+    <p>Current Cart Count</p>
+    <div class="cart-count" aria-live="polite">{{ cartCount.value }}</div>
+    <div class="cart-actions">
+      <button class="remove-button" type="button" (click)="removeProduct()" [disabled]="cartCount.value === 0">
+        <span aria-hidden="true">-</span> Remove
+      </button>
+      <button class="add-button" type="button" (click)="addProduct()">
+        <span aria-hidden="true">+</span> Add Product
+      </button>
+    </div>
+  </section>
+
+  <div class="subscribers">
+    <section class="subscriber subscriber-1">
+      <h2>Subscriber 1</h2>
+      <p>{{ user1 ? 'Subscribed' : 'Not subscribed' }}</p>
+      <div class="subscriber-value">{{ user1Count === null ? '-' : user1Count }}</div>
+      <button type="button" (click)="subscribeUser1()">{{ user1 ? 'Unsubscribe' : 'Subscribe' }}</button>
+    </section>
+    <section class="subscriber subscriber-2">
+      <h2>Subscriber 2</h2>
+      <p>{{ user2 ? 'Subscribed' : 'Not subscribed' }}</p>
+      <div class="subscriber-value">{{ user2Count === null ? '-' : user2Count }}</div>
+      <button type="button" (click)="subscribeUser2()">{{ user2 ? 'Unsubscribe' : 'Subscribe' }}</button>
+    </section>
+  </div>
+
+  <section class="console-output" aria-label="Console output" aria-live="polite">
+    <h2>Console output</h2>
+    @if (messages.length === 0) {
+      <p>No subscriber output yet.</p>
+    }
+    @for (message of messages; track $index) {
+      <p>{{ message }}</p>
+    }
+  </section>
+</main>
