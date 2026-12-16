@@ -1,0 +1,60 @@
+<h2>Post Management</h2>
+
+<button type="button" (click)="loadPosts()">Load Posts</button>
+
+<form (ngSubmit)="getPost()">
+  <label for="post-id">Post ID:</label>
+  <input id="post-id" type="number" min="1" [(ngModel)]="postId" name="postId">
+  <button type="submit">Get Post</button>
+</form>
+
+<form (ngSubmit)="savePost()">
+  <h3>{{ editingPostId === null ? 'Create Post' : 'Update Post' }}</h3>
+
+  <label for="post-title">Title:</label>
+  <input id="post-title" [(ngModel)]="title" name="title" required>
+
+  <label for="post-body">Body:</label>
+  <textarea id="post-body" [(ngModel)]="body" name="body" required></textarea>
+
+  <button type="submit">{{ editingPostId === null ? 'Create Post' : 'Save Changes' }}</button>
+  @if (editingPostId !== null) {
+    <button type="button" (click)="cancelEdit()">Cancel</button>
+  }
+</form>
+
+<p>{{ message() }}</p>
+
+@if (selectedPost(); as post) {
+  <h3>Post {{ post.id }}</h3>
+  <p><strong>{{ post.title }}</strong></p>
+  <p>{{ post.body }}</p>
+}
+
+<table border="1" cellpadding="10">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Title</th>
+      <th>Body</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (post of posts(); track post.id) {
+      <tr>
+        <td>{{ post.id }}</td>
+        <td>{{ post.title }}</td>
+        <td>{{ post.body }}</td>
+        <td>
+          <button type="button" (click)="editPost(post)">Edit</button>
+          <button type="button" (click)="deletePost(post.id)">Delete</button>
+        </td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="4">No posts available</td>
+      </tr>
+    }
+  </tbody>
+</table>
