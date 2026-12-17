@@ -1,0 +1,33 @@
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" routerLink="/home" aria-label="Coverwell home">
+      <span class="brand-mark" aria-hidden="true">C</span>
+      <span>coverwell<span class="brand-period">.</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a routerLink="/home" routerLinkActive="active">Home</a>
+      <a routerLink="/policies" routerLinkActive="active">Policies</a>
+      <a routerLink="/about" routerLinkActive="active">About</a>
+    </nav>
+    <a class="header-link" routerLink="/policies">Explore policies <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+
+<main id="main-content">
+  <router-outlet />
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <div>
+      <a class="footer-brand" routerLink="/home">coverwell.</a>
+      <p>A simpler way to explore insurance.</p>
+    </div>
+    <div class="footer-note">A demonstration website. Policies and details are examples only.</div>
+    <nav aria-label="Footer navigation">
+      <a routerLink="/policies">Policies</a>
+      <a routerLink="/about">About</a>
+    </nav>
+  </div>
+</footer>

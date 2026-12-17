@@ -1,0 +1,39 @@
+<section class="shell detail-section">
+  <a class="back-link" routerLink="/policies"><span aria-hidden="true">←</span> All policies</a>
+  @if (state$ | async; as state) {
+    @if (state.status === 'loading') {
+      <p role="status">Loading policy...</p>
+    } @else if (state.status === 'error') {
+      <div class="empty-state" role="alert">
+        <h1>Policy could not be loaded</h1>
+        <p>Please try again later.</p>
+      </div>
+    } @else if (state.status === 'success') {
+      @if (state.data; as policy) {
+    <div class="detail-layout">
+      <div>
+        <p class="section-label">{{ policy.category }}</p>
+        <h1>{{ policy.name }}</h1>
+        <p class="detail-lead">{{ policy.details }}</p>
+        <p class="disclaimer">This is example coverage for a demonstration. Terms and availability are not provided.</p>
+      </div>
+      <div class="coverage-panel">
+        <h2>What this policy covers</h2>
+        <p>Example areas of protection include:</p>
+        <ul>
+          @for (item of policy.coverage; track item) {
+            <li><span aria-hidden="true">✓</span> {{ item }}</li>
+          }
+        </ul>
+      </div>
+    </div>
+      } @else {
+    <div class="empty-state">
+      <h1>Policy not found</h1>
+      <p>We couldn't find that policy. Browse the available examples instead.</p>
+      <a class="button button-primary" routerLink="/policies">Explore policies <span aria-hidden="true">→</span></a>
+    </div>
+      }
+    }
+  }
+</section>

@@ -21,7 +21,7 @@ export class SubjectComponent {
     subject.next(20);
 
     subject.subscribe(value => {
-      console.log('Subscriber 3:', value);
+      console.log('Subscriber 2:', value);
     });
     subject.next(30);
     subject.next(40);

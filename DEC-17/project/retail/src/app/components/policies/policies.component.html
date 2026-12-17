@@ -1,0 +1,32 @@
+<section class="page-heading">
+  <div class="shell">
+    <p class="section-label">OUR POLICIES</p>
+    <h1>Coverage for your everyday.</h1>
+    <p>Start with what matters to you. Choose a policy to see its example coverage.</p>
+  </div>
+</section>
+<section class="shell policy-section" aria-label="Available policies">
+  @if (state$ | async; as state) {
+    <div class="list-heading"><h2>Explore policies</h2>@if (state.status === 'success') { <span>{{ state.data.length }} options</span> }</div>
+    @if (state.status === 'loading') {
+      <p role="status">Loading policies...</p>
+    } @else if (state.status === 'error') {
+      <p role="alert">Policies could not be loaded. Please try again later.</p>
+    } @else {
+      @for (policy of state.data; track policy.id) {
+        <article class="policy-row">
+          <div class="policy-category">{{ policy.category }}</div>
+          <div class="policy-content">
+            <h3>{{ policy.name }}</h3>
+            <p>{{ policy.description }}</p>
+            <small>{{ policy.coverage | coverageSummary }}</small>
+          </div>
+          <a class="text-link" [routerLink]="['/policy-details', policy.id]" [appPolicyLink]="policy.name">View details <span aria-hidden="true">↗</span></a>
+        </article>
+      } @empty {
+        <p>No policies are available right now.</p>
+      }
+    }
+  }
+  <p class="disclaimer">These policies are examples for this demonstration, not offers of insurance.</p>
+</section>

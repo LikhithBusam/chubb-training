@@ -1,9 +1,7 @@
 import { Component, signal } from '@angular/core';
-import { ShopingCart } from './shoping-cart/shoping-cart';
-
 
 @Component({
-  imports: [ShopingCart],
+  imports: [],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

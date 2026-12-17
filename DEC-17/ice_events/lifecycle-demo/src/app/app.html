@@ -1,0 +1,113 @@
+<!-- <h1>Lifecycle Hooks Demonstration</h1>
+
+<button (click)="showComponent()">
+    Create Component
+</button>
+
+<button (click)="increaseSalary()">
+    Increase Salary
+</button>
+
+<button (click)="hideComponent()">
+    Destroy Component
+</button>
+
+<hr>
+
+@if (showEmployee()) {
+
+    <app-employee [salary]="salary()">
+    </app-employee>
+
+} -->
+
+<!-- <h1>Custom Directive Demonstration</h1>
+
+<p appHighlight>
+    Highlight this paragraph
+</p>
+
+<p appHighlight="blue">
+    Employee Details
+</p>
+
+<h2 appHighlight="red">
+    Employee Management System
+</h2>
+<button appHighlight="pink">
+    Submit
+</button>
+
+<p>
+    Normal paragraph without directive
+</p>
+ -->
+
+<!-- pipes-->
+ <!-- <h2>Angular Pipes Demonstration</h2>
+
+<p>Original Name: {{ name }}</p>
+
+<p>Uppercase: {{ name | uppercase }}</p>
+
+<p>Lowercase: {{ name | lowercase }}</p>
+
+<p>Titlecase: {{ name | titlecase }}</p>
+
+<p>Salary: {{ salary | currency:'INR' }}</p>
+
+<p>Joining Date: {{ joiningDate | date:'dd-MMM-yyyy' }}</p>
+
+<p>Performance: {{ performance | percent }}</p>
+
+<p>Rating: {{ rating | number:'1.2-2' }}</p>
+
+<p>Short Name: {{ name | slice:0:5 }}</p>
+
+<pre>{{ employee | json }}</pre> -->
+
+
+<!-- <h2>Mask Pipe Demonstration</h2>
+<p>Policy Number: {{ policyNumber | mask }}</p>
+<p>Account Number: {{ accountNumber | mask:4 }}</p>
+<p>Mobile Number: {{ mobileNumber | mask:3}}</p> -->
+
+<!-- <h2>Employee Grade Pipe</h2>
+<p>Marks: {{ marks }}</p>
+<p>Grade: {{ marks | grade }}</p> -->
+
+<!-- <h2>File Size Conversion Pipe</h2>
+<p>File size: {{ fileSize | fileSize }}</p>
+
+<h2>Discount Pipe</h2>
+<p>20% discount: {{ 5000 | discount:20 }}</p>
+<p>Default discount: {{ 1000 | discount }}</p>
+<p>25% discount: {{ 8000 | discount:25 | currency:'INR' }}</p> -->
+
+
+<h1>Content Projection Demo</h1>
+
+<div class="card-container">
+
+    <app-card>
+
+        <h2>Employee Details</h2>
+
+        <p>Name: Rahul Sharma</p>
+        <p>Department: IT</p>
+        <p>Salary: 50000</p>
+
+    </app-card>
+
+    <app-card>
+
+        <h2>Insurance Policy</h2>
+
+        <p>Policy ID: 1001</p>
+        <p>Policy Type: Health Insurance</p>
+
+        <button>View Policy</button>
+
+    </app-card>
+
+</div>

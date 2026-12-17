@@ -1,0 +1,26 @@
+[
+  {
+    "id": "home",
+    "name": "Home Insurance",
+    "category": "Your space",
+    "description": "For the place you call home and the things that make it yours.",
+    "details": "Explore example protection for your home and belongings, whether you own or rent.",
+    "coverage": ["Your belongings", "Damage to your home", "Personal liability"]
+  },
+  {
+    "id": "auto",
+    "name": "Auto Insurance",
+    "category": "On the road",
+    "description": "A little more confidence for every trip, near or far.",
+    "details": "Explore example protection for your vehicle and the unexpected moments on the road.",
+    "coverage": ["Vehicle damage", "Third-party liability", "Roadside assistance"]
+  },
+  {
+    "id": "travel",
+    "name": "Travel Insurance",
+    "category": "Away from home",
+    "description": "Plan your next trip with the unexpected in mind.",
+    "details": "Explore example protection for common travel interruptions and emergencies.",
+    "coverage": ["Trip cancellation", "Medical emergencies", "Lost baggage"]
+  }
+]
