@@ -1,21 +1,28 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { AuthService } from '../../services/auth.service';
+import { Auth } from '../../services/auth.service';
 
 @Component({
   selector: 'app-login',
-  templateUrl: './login.html',
+  imports: [],
+  templateUrl: './login.html'
 })
 export class Login {
-  private readonly auth = inject(AuthService);
-  private readonly router = inject(Router);
-  readonly errorMessage = signal('');
 
-  login(username: string, password: string): void {
-    if (this.auth.login(username, password)) {
-      void this.router.navigate(['/dashboard']);
-    } else {
-      this.errorMessage.set('Invalid username or password.');
-    }
+  auth = inject(Auth);
+  router = inject(Router);
+
+  errorMessage = signal('');
+
+  login(username: string, password: string) {
+
+    this.errorMessage.set('');
+
+    this.auth.login(username, password).subscribe({
+      next: () => void this.router.navigate(['/dashboard/profile']),
+      error: () => this.errorMessage.set('Login failed. Please check your credentials and try again.'),
+    });
+
   }
+
 }

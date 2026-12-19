@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { LoginError } from '../../error-interceptor';
 import { Auth } from '../../services/auth';
 
 @Component({
@@ -17,15 +18,19 @@ export class Login {
 
   login(username: string, password: string) {
 
-    if (this.auth.login(username, password)) {
-
-      this.router.navigate(['/payroll']);
-
-    } else {
-
-      this.errorMessage.set('Invalid username or password');
-
-    }
+    this.errorMessage.set('');
+    this.auth.login(username, password).subscribe({
+      next: () => {
+        this.router.navigate(['/payroll']);
+      },
+      error: (error: unknown) => {
+        this.errorMessage.set(
+          error instanceof LoginError
+            ? error.message
+            : 'Unable to log in. Please try again.'
+        );
+      }
+    });
 
   }
 

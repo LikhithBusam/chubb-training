@@ -14,14 +14,14 @@ route guards, and a route resolver:
 - `/courses/:id` is a child route of `/courses`. The resolver in
   `src/app/resolvers/course.resolver.ts` loads the course before its detail page
   appears; an unknown ID shows a not-found message.
-- `/dashboard` is protected by a route guard. Use the demo credentials
-  `admin` / `1234` to log in. Logout returns to the home page.
+- `/dashboard` is protected by a route guard. Log in using a DummyJSON user
+  account, such as `emilys` / `emilyspass`. Logout returns to the home page.
 - The dashboard redirects to its nested `/dashboard/profile` page, which shows
   the sample profile from the reference. `/dashboard/progress` is a placeholder;
   neither page loads real user data.
 
-Authentication is an in-memory classroom demonstration, not real security.
-There is no backend and login state is lost when the page is reloaded.
+Authentication uses the DummyJSON demo API and stores the access token in browser
+local storage. This demonstration is not suitable for production security.
 Server-side rendering handles direct requests to dynamic course URLs.
 
 ## Development server

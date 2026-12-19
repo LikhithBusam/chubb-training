@@ -1,0 +1,13 @@
+<h2>Login</h2>
+<form (submit)="$event.preventDefault(); login(username.value, password.value)">
+  <p><label for="username">Username: </label><input id="username" #username autocomplete="username"></p>
+  <p><label for="password">Password: </label><input id="password" #password type="password" autocomplete="current-password"></p>
+  <button type="submit">Login</button>
+  @if (error()) { <p role="alert">{{ error() }}</p> }
+</form>
+<p>Demo credentials: admin / admin123 or user / user123</p>
+<hr>
+<p>Offline demonstration (simulated roles):</p>
+<button type="button" (click)="demo('admin')">Demo Admin</button>
+<button type="button" (click)="demo('user')">Demo User</button>
+<p>These demo roles are stored in your browser and are not secure authentication.</p>

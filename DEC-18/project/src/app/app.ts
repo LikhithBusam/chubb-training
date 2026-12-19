@@ -2,7 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
-import { AuthService } from './services/auth.service';
+import { Auth } from './services/auth.service';
 
 @Component({
   imports: [RouterLink, RouterOutlet],
@@ -11,7 +11,7 @@ import { AuthService } from './services/auth.service';
   templateUrl: './app.html',
 })
 export class App {
-  readonly auth = inject(AuthService);
+  readonly auth = inject(Auth);
   private readonly router = inject(Router);
   readonly currentRoute = signal(this.router.url);
 

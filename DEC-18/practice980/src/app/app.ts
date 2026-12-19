@@ -11,11 +11,14 @@ import { Auth } from './services/auth';
 export class App {
 
   auth = inject(Auth);
-  private router = inject(Router);
+  router = inject(Router);
 
-  logout(): void {
+  logout() {
+
     this.auth.logout();
-    void this.router.navigate(['/']);
+
+    this.router.navigate(['/login']);
+
   }
 
 }

@@ -1,0 +1,9 @@
+<h2>Dashboard</h2>
+<nav aria-label="Dashboard">
+  <a routerLink="tickets">Tickets</a>
+  @if (auth.session()?.role === 'admin') {
+    | <a routerLink="summary">Summary</a>
+  }
+</nav>
+<hr>
+<router-outlet />

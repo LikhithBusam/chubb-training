@@ -1,0 +1,28 @@
+<h3>Support Tickets</h3>
+<p>
+  <label for="priority">Priority: </label>
+  <select id="priority" [value]="priority()" (change)="changePriority($event)">
+    <option>All</option>
+    <option>High</option>
+    <option>Medium</option>
+    <option>Low</option>
+  </select>
+</p>
+<div class="table-container">
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Issue</th><th>Department</th><th>Priority</th><th>Status</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+      @for (ticket of filteredTickets(); track ticket.id) {
+        <tr>
+          <td>{{ ticket.id }}</td><td>{{ ticket.issue }}</td><td>{{ ticket.department }}</td>
+          <td>{{ ticket.priority }}</td><td>{{ ticket.status }}</td>
+          <td><a [routerLink]="['/dashboard/tickets', ticket.id]">View Details<span class="visually-hidden"> for {{ ticket.issue }}</span></a></td>
+        </tr>
+      } @empty {
+        <tr><td colspan="6">No tickets match this priority.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>

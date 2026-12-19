@@ -1,17 +1,21 @@
 import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
 import { App } from './app';
 import { Home } from './components/home/home';
-import { AuthService } from './services/auth.service';
+import { Auth } from './services/auth.service';
 
 describe('App', () => {
   beforeEach(async () => {
+    localStorage.removeItem('accessToken');
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter([{ path: '', component: Home }])],
+      providers: [provideHttpClient(), provideRouter([{ path: '', component: Home }])],
     })
       .compileComponents();
   });
+
+  afterEach(() => localStorage.removeItem('accessToken'));
 
   it('should create the app', () => {
     const fixture = TestBed.createComponent(App);
@@ -27,8 +31,8 @@ describe('App', () => {
   });
 
   it('logs out and returns to the home page', async () => {
-    const auth = TestBed.inject(AuthService);
-    auth.login('admin', '1234');
+    localStorage.setItem('accessToken', 'test-token');
+    const auth = TestBed.inject(Auth);
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     const button = (fixture.nativeElement as HTMLElement).querySelector('button');

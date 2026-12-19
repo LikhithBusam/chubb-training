@@ -1,0 +1,14 @@
+@if (ticket(); as item) {
+  <h3>Ticket Details</h3>
+  <p>ID: {{ item.id }}</p>
+  <p>Issue: {{ item.issue }}</p>
+  <p>Department: {{ item.department }}</p>
+  <p>Priority: {{ item.priority }}</p>
+  <p>
+    <label for="status">Status: </label>
+    <select id="status" [value]="item.status" (change)="updateStatus($event)">
+      <option>Open</option><option>Resolved</option>
+    </select>
+  </p>
+}
+<a routerLink="/dashboard/tickets">Back to Tickets</a>

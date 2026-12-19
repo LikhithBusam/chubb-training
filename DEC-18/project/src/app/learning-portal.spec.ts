@@ -1,12 +1,21 @@
 import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app.routes';
-import { AuthService } from './services/auth.service';
 
 describe('Learning Portal routing', () => {
   beforeEach(() => {
-    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    localStorage.removeItem('accessToken');
+    TestBed.configureTestingModule({
+      providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()],
+    });
+  });
+
+  afterEach(() => {
+    TestBed.inject(HttpTestingController).verify();
+    localStorage.removeItem('accessToken');
   });
 
   it('displays the catalog and filters it when the query parameter changes', async () => {
@@ -49,7 +58,7 @@ describe('Learning Portal routing', () => {
   });
 
   it('displays the dashboard profile by default and switches to progress', async () => {
-    TestBed.inject(AuthService).login('admin', '1234');
+    localStorage.setItem('accessToken', 'test-token');
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/dashboard');
     expect(TestBed.inject(Router).url).toBe('/dashboard/profile');
@@ -86,19 +95,23 @@ describe('Learning Portal routing', () => {
     const password = harness.routeNativeElement?.querySelector<HTMLInputElement>('#password');
     expect(username).toBeTruthy();
     expect(password).toBeTruthy();
-    username!.value = 'admin';
+    username!.value = 'emilys';
     password!.value = 'wrong';
     harness.routeNativeElement?.querySelector<HTMLFormElement>('form')?.dispatchEvent(
       new Event('submit', { bubbles: true, cancelable: true }),
     );
+    TestBed.inject(HttpTestingController).expectOne('https://dummyjson.com/auth/login')
+      .flush({ message: 'Invalid credentials' }, { status: 400, statusText: 'Bad Request' });
     harness.detectChanges();
-    expect(harness.routeNativeElement?.textContent).toContain('Invalid username or password.');
+    expect(harness.routeNativeElement?.textContent).toContain('Login failed.');
     expect(TestBed.inject(Router).url).toContain('/login');
 
-    password!.value = '1234';
+    password!.value = 'correct-password';
     harness.routeNativeElement?.querySelector<HTMLFormElement>('form')?.dispatchEvent(
       new Event('submit', { bubbles: true, cancelable: true }),
     );
+    TestBed.inject(HttpTestingController).expectOne('https://dummyjson.com/auth/login')
+      .flush({ accessToken: 'test-token', username: 'emilys', firstName: 'Emily' });
     await harness.fixture.whenStable();
     harness.detectChanges();
     expect(TestBed.inject(Router).url).toBe('/dashboard/profile');
