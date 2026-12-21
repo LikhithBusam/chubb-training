@@ -1,0 +1,8 @@
+<section aria-labelledby="temperature-heading">
+  <h2 id="temperature-heading">Temperature Controller</h2>
+  <p><output id="temperature" aria-live="polite">{{ temperature() }}°C</output></p>
+
+  <button id="increase" type="button" (click)="increase()">Increase</button>
+  <button id="decrease" type="button" (click)="decrease()">Decrease</button>
+  <button id="reset" type="button" (click)="reset()">Reset</button>
+</section>
