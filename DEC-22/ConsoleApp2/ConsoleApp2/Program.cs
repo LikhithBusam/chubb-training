@@ -21,6 +21,9 @@
 
 using ConsoleApp2;
 using ConsoleApp2.Inheritance;
+using System.Collections;
+using System;
+using System.Collections.Generic;
 
 class program
 {
@@ -235,66 +238,373 @@ class program
 
 
 
-    //    FileManager manager = new FileManager();
+        //    FileManager manager = new FileManager();
 
-    //    // Create storage objects
-    //    IFileStorage local = new LocalFileStorage();
-    //    IFileStorage azure = new AzureFileStorage();
-    //    IFileStorage aws = new AwsFileStorage();
+        //    // Create storage objects
+        //    IFileStorage local = new LocalFileStorage();
+        //    IFileStorage azure = new AzureFileStorage();
+        //    IFileStorage aws = new AwsFileStorage();
 
-    //    // Upload one file to Local Storage
-    //    Console.WriteLine("LOCAL STORAGE");
-    //    manager.Upload(local, "resume.pdf");
+        //    // Upload one file to Local Storage
+        //    Console.WriteLine("LOCAL STORAGE");
+        //    manager.Upload(local, "resume.pdf");
 
-    //    Console.WriteLine();
+        //    Console.WriteLine();
 
-    //    // Upload multiple files to Azure Storage
-    //    Console.WriteLine("AZURE STORAGE");
+        //    // Upload multiple files to Azure Storage
+        //    Console.WriteLine("AZURE STORAGE");
 
-    //    string[] azureFiles =
-    //    {
-    //            "photo.jpg",
-    //            "document.pdf",
-    //            "report.docx"
-    //        };
+        //    string[] azureFiles =
+        //    {
+        //            "photo.jpg",
+        //            "document.pdf",
+        //            "report.docx"
+        //        };
 
-    //    manager.Upload(azure, azureFiles);
+        //    manager.Upload(azure, azureFiles);
 
-    //    Console.WriteLine();
+        //    Console.WriteLine();
 
-    //    // Upload one file to AWS Storage
-    //    Console.WriteLine("AWS STORAGE");
-    //    manager.Upload(aws, "backup.zip");
+        //    // Upload one file to AWS Storage
+        //    Console.WriteLine("AWS STORAGE");
+        //    manager.Upload(aws, "backup.zip");
 
-    //    Console.WriteLine();
+        //    Console.WriteLine();
 
-    //    // Delete a file
-    //    aws.Delete("backup.zip");
-    //}
-
-
+        //    // Delete a file
+        //    aws.Delete("backup.zip");
+        //}
 
 
 
-    //Employee4 emp1 = new Employee4{Id = 101, Name = "likhith"};
-    //Employee4 emp2 = new Employee4 { 
-    //    Id = 101,
-    //    Name = "likhith"
-    //    };
-    //Console.WriteLine(emp1 == emp2); // refrence check false output
 
-    //Car car = new Car();
-    //    car.StartCar();
-    //    car.StopCar();
+
+        //Employee4 emp1 = new Employee4{Id = 101, Name = "likhith"};
+        //Employee4 emp2 = new Employee4 { 
+        //    Id = 101,
+        //    Name = "likhith"
+        //    };
+        //Console.WriteLine(emp1 == emp2); // refrence check false output
+
+        //Car car = new Car();
+        //    car.StartCar();
+        //    car.StopCar();
+
+
+
+        //ReportService service = new ReportService();
+
+        //service.GenerateReport(new PdfReport());
+
+        //service.GenerateReport(new ExcelReport());
+
+        //// New addition
+        //service.GenerateReport(new CsvReport());
+
+
+        //ArrayList list = new ArrayList();
+
+        //// Boxing: Value type to reference type
+        //list.Add(10);
+        //list.Add(20);
+        //list.Add(30);
+        //list.Add("likhith");
+
+        //// Unboxing: Reference type to value type
+        //int first = (int)list[0];
+        //int second = (int)list[1];
+        //int third = (int)list[2];
+
+        ////Reference type casting
+        //string name = (string)list[3];
+
+        //Console.WriteLine(
+        //    $"First: {first}, Second: {second}, Third: {third}, Name: {name}");
+
+
+
+
+        //    List<int> numbers = new List<int>()
+        //{
+        //    10, 20, 30, 40, 50
+        //};
+
+        //    // Add
+        //    numbers.Add(60);
+
+        //    // Add multiple values
+        //    numbers.AddRange(new int[] { 70, 80 });
+
+        //    // Insert at index 2
+        //    numbers.Insert(2, 25);
+
+        //    // Access an element
+        //    Console.WriteLine(numbers[0]);
+
+        //    // Update an element
+        //    numbers[0] = 100;
+
+        //    // Remove by value
+        //    numbers.Remove(30);
+
+        //    // Remove by index
+        //    numbers.RemoveAt(1);
+
+        //    // Check if a value exists
+        //    Console.WriteLine(numbers.Contains(40));
+
+        //    // Find index
+        //    Console.WriteLine(numbers.IndexOf(40));
+
+        //    // Count
+        //    Console.WriteLine(numbers.Count);
+
+        //    // Capacity
+        //    Console.WriteLine(numbers.Capacity);
+
+        //    // Sort
+        //    numbers.Sort();
+
+        //    // Reverse
+        //    numbers.Reverse();
+
+        //    // Display all values
+        //    foreach (int number in numbers)
+        //    {
+        //        Console.WriteLine(number);
+        //    }
+
+        //    for (int i = 2; i < numbers.Count; i++)
+        //    {
+
+        //    }
+
+        //    // Clear the list
+        //    numbers.Clear();
+
+
+
+        //Dictionary<int, string> employees = new Dictionary<int, string>();
+
+        //// 1. Add elements
+        //employees.Add(101, "Rahul");
+        //employees.Add(102, "Priya");
+        //employees.Add(103, "Arjun");
+        //employees.Add(104, "Sneha");
+
+        //// 2. Access by key
+        //Console.WriteLine(employees[102]);
+
+        //// 3. Update a value
+        //employees[102] = "Anjali";
+
+        //// 4. Remove an element
+        //employees.Remove(103);
+
+        //// 5. Check if a key exists
+        //Console.WriteLine(employees.ContainsKey(101));
+
+        //// 6. Check if a value exists
+        //Console.WriteLine(employees.ContainsValue("Rahul"));
+
+        //// 7. Add without throwing a duplicate key exception
+        //bool added = employees.TryAdd(101, "Kiran");
+        //Console.WriteLine("Added: " + added);
+
+        //// 8. Safely retrieve a value
+        //if (employees.TryGetValue(999, out string? name))
+        //{
+        //    Console.WriteLine(name);
+        //}
+        //else
+        //{
+        //    Console.WriteLine("Employee not found");
+        //}
+
+        //// 9. Display all keys
+        //foreach (int key in employees.Keys)
+        //{
+        //    Console.WriteLine(key);
+        //}
+
+        //// 10. Display all values
+        //foreach (string value in employees.Values)
+        //{
+        //    Console.WriteLine(value);
+        //}
+
+        //// 11. Display all key-value pairs
+        //foreach (var emp in employees)
+        //{
+        //    Console.WriteLine($"{emp.Key} - {emp.Value}");
+        //}
+
+        //// 12. Count elements
+        //Console.WriteLine(employees.Count);
+
+        //// 13. Clear all elements
+        //employees.Clear();
+
+        //Console.WriteLine(employees.Count);
+
+
+
+        //List<string> list=new List<string>() { "Rahul", "Priya", "Arjun", "Sneha", "Kiran" };
+
+        //list.AddRange(new string[] { "likhith", "kavss"});
+        //list.Insert(2, "vinay");
+        //list.Remove("Arjun");
+        //int index=list.IndexOf("Priya");
+        //list[index]="Anjali";
+
+        //if (list.Contains("Sneha"))
+        //{
+        //    Console.WriteLine("\nSneha exists in the list.");
+        //}
+        //else
+        //{
+        //    Console.WriteLine("\nSneha does not exist in the list.");
+        //}
+
+        //list.Sort();
+
+        //foreach(string name in list)
+        //{
+
+        //    Console.WriteLine(name);
+        //}
+        //Console.WriteLine("Total Students: " + list.Count);
+
+
+        Dictionary<string, int> dict = new Dictionary<string, int>(){
+            { "Laptop", 55000 },
+            { "Mouse", 800 },
+            { "Keyboard", 1500 },
+            { "Monitor", 12000 },
+            { "Headphones", 2500 }
+        };
+
+
+        //dict.Add("Laptop", 55000);
+        //dict.Add("Mouse", 800);
+        //dict.Add("Keyboard", 1500);
+        //dict.Add("Monitor", 12000);
+        //dict.Add("Headphones", 2500);
+
+        dict.Add("webcame", 3000);
+
+        dict["Laptop"] = 52000;
+
+        dict.Remove("Mouse");
+
+        Console.WriteLine("\nMonitor Price: " + dict["Monitor"]);
+
+        if (dict.ContainsKey("Printer"))
+        {
+            Console.WriteLine("Printer exists.");
+        }
+        else
+        {
+            Console.WriteLine("Printer does not exist.");
+        }
+
+
+        bool added = dict.TryAdd("Keyboard", 2000);
+        if (added)
+        {
+            Console.WriteLine("Keyboard added successfully.");
+        }
+        else
+        {
+            Console.WriteLine("Keyboard already exists. Cannot add duplicate key.");
+        }
+
+
+
+        if (dict.TryGetValue("Printer", out int price))
+        {
+            Console.WriteLine("Printer Price: " + price);
+        }
+        else
+        {
+            Console.WriteLine("Printer price not found.");
+        }
+
+        foreach (var product in dict)
+        {
+            Console.WriteLine(
+                $"Product: {product.Key}, Price: {product.Value}");
+        }
+        Console.WriteLine("\nTotal Products: " + dict.Count);
+
+
+
+        Dictionary<string, List<string>> departments =
+                new Dictionary<string, List<string>>();
+
+        departments.Add("IT", new List<string>
+            {
+                "Rahul", "Priya", "Arjun"
+            });
+
+        departments.Add("HR", new List<string>
+            {
+                "Sneha", "Kiran"
+            });
+
+        departments.Add("Finance", new List<string>
+            {
+                "Amit", "Neha"
+            });
+
+        departments["IT"].Add("Vikram");
+        departments["HR"].Remove("Kiran");
+        departments.Add("Marketing", new List<string>
+            {
+                "Ravi", "Pooja"
+            });
+        Console.WriteLine("IT");
+
+        foreach (string employee in departments["IT"])
+        {
+            Console.WriteLine(employee);
+        }
+
+        Console.WriteLine("\nDepartment Employee Count:");
+        foreach (KeyValuePair<string, List<string>> department in departments)
+        {
+            Console.WriteLine(
+                department.Key + ": " + department.Value.Count);
+        }
+
+        foreach (KeyValuePair<string, List<string>> department in departments)
+        {
+            Console.WriteLine("\n" + department.Key);
+
+            foreach (string employee in department.Value)
+            {
+                Console.WriteLine(employee);
+            }
+        }
+
+
+
+
+
+
+
+
 
 
 
 
 
     }
-
-
 }
+
+
+
+
 
 
 //using System;
