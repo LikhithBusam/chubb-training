@@ -1,0 +1,17 @@
+﻿@{
+    ViewData["Title"] = "Movie Information";
+}
+
+<h1>Movie Information Portal</h1>
+
+<h2>@ViewData["MovieName"]</h2>
+
+<p>Director: @ViewData["Director"]</p>
+<p>Genre: @ViewData["Genre"]</p>
+<p>Duration: @ViewData["Duration"]</p>
+<p>Release Year: @ViewData["ReleaseYear"]</p>
+
+<a asp-controller="Movie"
+   asp-action="Recommendations">
+    View Recommendations
+</a>

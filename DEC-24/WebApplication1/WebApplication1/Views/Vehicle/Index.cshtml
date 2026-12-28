@@ -1,0 +1,42 @@
+﻿@model List<WebApplication1.Models.Vehicle>
+
+@{
+    ViewData["Title"] = "Vehicle Management";
+}
+
+<h1>Vehicle Management</h1>
+
+<h3>Total Vehicles: @Model.Count</h3>
+
+<table class="table table-bordered table-striped">
+
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Brand</th>
+            <th>Model Name</th>
+            <th>Manufacturing Year</th>
+            <th>Price</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var vehicle in Model)
+        {
+            <tr>
+                <td>@vehicle.Id</td>
+                <td>@vehicle.Brand</td>
+                <td>@vehicle.ModelName</td>
+                <td>@vehicle.ManufacturingYear</td>
+                <td>₹@vehicle.Price.ToString("N0")</td>
+            </tr>
+        }
+    </tbody>
+
+</table>
+
+<a asp-controller="Vehicle"
+   asp-action="ExpensiveVehicles"
+   class="btn btn-primary">
+    View Expensive Vehicles
+</a>
